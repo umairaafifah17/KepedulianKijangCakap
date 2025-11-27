@@ -1,0 +1,295 @@
+/* KeKiCak - Kelana Kijang Cakap Styles */
+
+body {
+    box-sizing: border-box;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(50px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+    40% { transform: translateY(-10px); }
+    60% { transform: translateY(-5px); }
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-15px); }
+}
+
+@keyframes glow {
+    0%, 100% { box-shadow: 0 0 20px rgba(255, 215, 0, 0.5); }
+    50% { box-shadow: 0 0 40px rgba(255, 215, 0, 0.8); }
+}
+
+@keyframes sparkle {
+    0%, 100% { opacity: 0; transform: scale(0); }
+    50% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes slideInChat {
+    from { 
+        opacity: 0; 
+        transform: translateY(20px) scale(0.95); 
+    }
+    to { 
+        opacity: 1; 
+        transform: translateY(0) scale(1); 
+    }
+}
+
+/* Animation Classes */
+.fade-in { animation: fadeIn 1s ease-in; }
+.slide-up { animation: slideUp 0.8s ease-out; }
+.bounce { animation: bounce 1s ease-in-out; }
+.float { animation: float 3s ease-in-out infinite; }
+.glow { animation: glow 2s ease-in-out infinite; }
+.sparkle { animation: sparkle 2s ease-in-out infinite; }
+
+/* Speech Bubble */
+.speech-bubble {
+    background: linear-gradient(135deg, #fff 0%, #f0f9ff 100%);
+    border: 3px solid #fbbf24;
+    border-radius: 20px;
+    position: relative;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+
+.speech-bubble::after {
+    content: '';
+    position: absolute;
+    bottom: -15px;
+    left: 30px;
+    width: 0;
+    height: 0;
+    border-left: 15px solid transparent;
+    border-right: 15px solid transparent;
+    border-top: 15px solid #fbbf24;
+}
+
+/* Location Cards */
+.location-card {
+    background: linear-gradient(135deg, rgba(255,255,255,0.9) 0%, rgba(240,249,255,0.9) 100%);
+    backdrop-filter: blur(10px);
+    border: 2px solid rgba(251, 191, 36, 0.3);
+    transition: all 0.3s ease;
+}
+
+.location-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+    border-color: #fbbf24;
+}
+
+/* Concept Icons */
+.concept-icon {
+    background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+    border: 3px solid #fff;
+    box-shadow: 0 5px 15px rgba(251, 191, 36, 0.4);
+}
+
+/* Utility Classes */
+.hidden { display: none; }
+.visible { display: block; }
+
+/* Chat Messages */
+.chat-message {
+    max-width: 70%;
+    padding: 12px 16px;
+    border-radius: 18px;
+    margin-bottom: 8px;
+    animation: slideInChat 0.3s ease-out;
+}
+
+.chat-message.kijak {
+    background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+    color: white;
+    margin-left: 0;
+    margin-right: auto;
+    border-bottom-left-radius: 6px;
+}
+
+.chat-message.anang {
+    background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+    color: white;
+    margin-left: auto;
+    margin-right: 0;
+    border-bottom-right-radius: 6px;
+}
+
+.chat-message.antung {
+    background: linear-gradient(135deg, #06b6d4 0%, #0284c7 100%);
+    color: white;
+    margin-left: auto;
+    margin-right: 0;
+    border-bottom-right-radius: 6px;
+}
+
+.chat-message.anak {
+    background: linear-gradient(135deg, #a855f7 0%, #7c3aed 100%);
+    color: white;
+    margin-left: auto;
+    margin-right: 0;
+    border-bottom-right-radius: 6px;
+}
+
+.chat-message.nanang {
+    background: linear-gradient(135deg, #10b981 0%, #047857 100%);
+    color: white;
+    margin-left: auto;
+    margin-right: 0;
+    border-bottom-right-radius: 6px;
+}
+
+/* Chat Header */
+.chat-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    opacity: 0.8;
+}
+
+/* Game-specific styles */
+.drag-item {
+    transition: all 0.2s ease;
+}
+
+.drag-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.choice-item {
+    transition: all 0.2s ease;
+}
+
+.choice-item:hover {
+    transform: scale(1.05);
+}
+
+.abstraction-item {
+    transition: all 0.2s ease;
+}
+
+.abstraction-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .speech-bubble {
+        padding: 1rem;
+    }
+    
+    .speech-bubble::after {
+        left: 20px;
+    }
+    
+    .chat-message {
+        max-width: 85%;
+        padding: 10px 12px;
+    }
+    
+    .location-card {
+        padding: 1rem;
+    }
+    
+    .concept-icon {
+        width: 4rem;
+        height: 4rem;
+        font-size: 1.5rem;
+    }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #a8a8a8;
+}
+
+/* Loading states */
+.loading {
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+/* Success/Error states */
+.success {
+    border-color: #10b981 !important;
+    background-color: #d1fae5 !important;
+}
+
+.error {
+    border-color: #ef4444 !important;
+    background-color: #fee2e2 !important;
+}
+
+/* Focus states for accessibility */
+button:focus,
+.drag-item:focus,
+.choice-item:focus,
+.abstraction-item:focus {
+    outline: 2px solid #3b82f6;
+    outline-offset: 2px;
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+    .speech-bubble {
+        border-width: 4px;
+    }
+    
+    .location-card {
+        border-width: 3px;
+    }
+    
+    .chat-message {
+        border: 2px solid currentColor;
+    }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+    .float,
+    .bounce,
+    .glow,
+    .sparkle {
+        animation: none;
+    }
+    
+    .slide-up,
+    .fade-in {
+        animation: fadeIn 0.3s ease-in;
+    }
+    
+    * {
+        transition-duration: 0.1s !important;
+    }
+}
+
